@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="target_ball">
+
+  <!-- Base Link -->
+  <link name="target_base_link">
+    <visual>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.15"/>
+      </geometry>
+      <material name="target_red">
+        <color rgba="1.0 0.0 0.0 1.0"/>
+      </material>
+    </visual>
+    <!-- Collision disabled to prevent corner pinning -->
+    <inertial>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.009" ixy="0.0" ixz="0.0"
+               iyy="0.009" iyz="0.0"
+               izz="0.009"/>
+    </inertial>
+  </link>
+
+  <!-- Prevent the ball from falling through the floor -->
+  <gazebo reference="target_base_link">
+    <material>Gazebo/Red</material>
+    <turnGravityOff>true</turnGravityOff>
+    <gravity>0</gravity>
+  </gazebo>
+
+  <gazebo>
+    <plugin name="object_controller" filename="libgazebo_ros_planar_move.so">
+      <ros>
+        <remapping>cmd_vel:=target/cmd_vel</remapping>
+        <remapping>odom:=target/odom</remapping>
+      </ros>
+      <command_topic>target/cmd_vel</command_topic>
+      <odometry_topic>target/odom</odometry_topic>
+      <odometry_frame>target/odom</odometry_frame>
+      <robot_base_frame>target_base_link</robot_base_frame>
+      <odometry_rate>20.0</odometry_rate>
+    </plugin>
+  </gazebo>
+
+</robot>

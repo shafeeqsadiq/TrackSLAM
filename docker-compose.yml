@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  target_follower:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dynamic_target_follower
+    environment:
+      - DISPLAY=${DISPLAY:-host.docker.internal:0.0}
+      - LIBGL_ALWAYS_INDIRECT=0
+      - ROS_DOMAIN_ID=0
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./src:/ros2_ws/src
+    network_mode: host
+    ipc: host
+    privileged: true
+    command: /bin/bash -c "source /ros2_ws/install/setup.bash && ros2 launch target_follower_bringup follower_bringup.launch.py"

@@ -1,0 +1,27 @@
+target_follower_controller:
+  ros__parameters:
+    controller_frequency: 50.0
+
+    angular_pid:
+      kp: 1.8
+      ki: 0.01
+      kd: 0.12
+      integral_limit: 0.5
+
+    linear_pid:
+      kp: 0.65
+      ki: 0.01
+      kd: 0.08
+      integral_limit: 0.4
+
+    target_following_distance: 1.0
+    max_linear_vel: 0.55
+    min_linear_vel: -0.10
+    max_angular_vel: 1.5
+
+    # Adjusted so the target ball at ~1.0m is not treated as an obstacle
+    obstacle_critical_dist: 0.28
+    obstacle_warning_dist: 0.50
+    safety_repulsion_gain: 0.3
+    target_timeout_sec: 1.0
+    search_angular_vel: 0.35

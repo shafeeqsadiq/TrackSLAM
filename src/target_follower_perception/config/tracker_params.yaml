@@ -1,0 +1,21 @@
+# Configuration parameters for visual target tracker
+visual_target_tracker:
+  ros__parameters:
+    image_topic: "/camera/image_raw"
+    debug_image_topic: "/camera/debug_image"
+    tracking_error_topic: "/target/tracking_error"
+
+    # HSV color threshold values for target detection (Red)
+    hsv_h_low_1: 0
+    hsv_h_high_1: 10
+    hsv_h_low_2: 170
+    hsv_h_high_2: 180
+    hsv_s_low: 120
+    hsv_s_high: 255
+    hsv_v_low: 70
+    hsv_v_high: 255
+
+    # Target geometry & Camera Calibration
+    target_real_diameter_m: 0.30
+    focal_length_px: 554.25
+    min_contour_area_px: 100.0
